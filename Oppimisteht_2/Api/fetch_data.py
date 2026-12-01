@@ -3,7 +3,7 @@ import pandas as pd
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from db.models import Player, Player_Stats
+from db.models import Player
 from config import DATABASE_URL, DATA_PATH
 
 engine = create_engine(DATABASE_URL)
@@ -29,7 +29,7 @@ def main():
                 others=u["others"],
                 inside_area=u["inside_area"]
             )
-            session.merge(player)  # merge avoids duplicate key errors
+            session.merge(player)  
             
         session.commit()
         session.close()
@@ -37,27 +37,6 @@ def main():
     except Exception as e:
         print(f"Problem while fetching user data {e}")
 
-
-""" def save_Protected_Data(protected_data):
-    try:
-        session = SessionLocal()
-        protected_data = json.loads(protected_data)
-        for u in protected_data:
-            Protected = Protected_Data(
-                id=u["id"],
-                name=u["name"],
-                username=u["username"],
-                email=u["email"],
-                phone=u["phone"],
-                website=u["website"],
-            )
-            session.merge(Protected)
-            
-        session.commit()
-        session.close()
-        print("Protected_Data inserted into database.")
-    except Exception as e:
-        print(f"Problem while saving protected data: {e}" ) """
 
 if __name__ == "__main__":
     main()

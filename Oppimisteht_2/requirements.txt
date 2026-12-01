@@ -2,3 +2,5 @@ SQLAlchemy
 alembic
 requests
 pandas
+streamlit
+plotly.express

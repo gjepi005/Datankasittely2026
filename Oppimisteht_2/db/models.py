@@ -19,8 +19,8 @@ class Player(Base):
 
 class Player_Stats(Base):
     __tablename__ = "Player_Stats"
-
-    serial = Column(Integer, primary_key=True)
+    
+    id = Column(Integer, primary_key=True)
     goals = Column(Integer, nullable=False)
     right_foot = Column(Integer, nullable=False)
     left_foot = Column(Integer, nullable=False)
