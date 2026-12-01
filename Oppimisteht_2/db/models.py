@@ -21,6 +21,7 @@ class Player_Stats(Base):
     __tablename__ = "Player_Stats"
     
     id = Column(Integer, primary_key=True)
+    player_name = Column(String, nullable=False)
     goals = Column(Integer, nullable=False)
     right_foot = Column(Integer, nullable=False)
     left_foot = Column(Integer, nullable=False)
