@@ -2,9 +2,6 @@ import pandas as pd
 import streamlit as st
 from sqlalchemy import create_engine
 
-
-
-
 engine = create_engine("sqlite:///./db/app.db")
 def main():
     try:

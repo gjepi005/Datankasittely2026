@@ -3,7 +3,7 @@ import pandas as pd
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy import create_engine
 from db.models import Player
-from Data_Analysis.Analysis import Player_stats, Avarage
+from Data_Analysis.Analysis import Player_stats, Avarage, Trend
 from config import DATABASE_URL
 from streamlit_app.app import main as streamlit
 
@@ -35,6 +35,9 @@ def main():
 
         print("AVARAGE")
         Avarage(player_statData)
+
+        print("TREND")
+        Trend(player_statData)
         #suljetaan yhteys
         session.close()
         
